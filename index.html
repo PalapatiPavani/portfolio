@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pavani | Java Full Stack Developer</title>
+
+  <style>
+    :root {
+      --primary: #0f172a;
+      --secondary: #38bdf8;
+      --light: #f1f5f9;
+      --dark: #020617;
+      --text: #334155;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+    body {
+      background: #fff;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: var(--primary);
+      z-index: 1000;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      color: #fff;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      color: #cbd5f5;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--secondary);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      padding: 170px 0 120px;
+      background: linear-gradient(to right, var(--primary), var(--dark));
+      color: white;
+    }
+
+    .hero-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 60px;
+    }
+
+    .hero-text h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .hero-text span {
+      color: var(--secondary);
+    }
+
+    .hero-text p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    .hero-buttons {
+      margin-top: 25px;
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 28px;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      display: inline-block;
+    }
+
+    .btn.secondary {
+      background: #fff;
+      color: var(--primary);
+    }
+
+    .btn.outline {
+      background: transparent;
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+    }
+
+    .btn.primary {
+      background: var(--secondary);
+      color: #000;
+    }
+
+    .hero-image img {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 6px solid var(--secondary);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+      background: white;
+    }
+
+    /* ===== SECTIONS ===== */
+    section {
+      padding: 90px 0;
+    }
+
+    section h2 {
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 40px;
+      color: var(--primary);
+    }
+
+    .bg-light {
+      background: var(--light);
+    }
+
+    /* ===== ABOUT ===== */
+    .about p {
+      max-width: 800px;
+      margin: auto;
+      text-align: center;
+      font-size: 1.05rem;
+    }
+
+    /* ===== PROJECTS ===== */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .project-card {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+    }
+
+    .project-card h3 {
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    /* ===== SKILLS ===== */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .skill {
+      background: var(--primary);
+      color: white;
+      padding: 10px 22px;
+      border-radius: 25px;
+      font-size: 0.95rem;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact-form {
+      max-width: 600px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input, textarea {
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 1rem;
+    }
+
+    textarea {
+      resize: none;
+      height: 140px;
+    }
+
+    .contact-form button {
+      background: var(--primary);
+      color: white;
+      padding: 14px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--primary);
+      color: #cbd5f5;
+      text-align: center;
+      padding: 30px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+
+      .hero-content {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .hero-text h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero-image img {
+        width: 220px;
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <div class="logo">Palapati Pavani</div>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-content">
+    <div class="hero-text">
+      <h1>Hi, I'm <span>Palapati Pavani</span></h1>
+      <p>Java Full Stack Developer</p>
+
+      <div class="hero-buttons">
+        <a href="file:///C:/Users/palap/OneDrive/Desktop/pavani.pdf" target="_blank" class="btn outline">📄 Resume</a>
+        <a href="https://github.com/PalapatiPavani" target="_blank" class="btn outline">🐙 GitHub</a>
+        <button onclick="scrollToSection('contact')" class="btn primary">Hire Me</button>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <img src="pav.jpg" alt="Pavani Profile Photo">
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container about">
+    <h2>About Me</h2>
+    <p>
+      I am a Java Full Stack Developer with strong knowledge of Java, Spring Boot,
+      REST APIs, and frontend technologies like HTML, CSS, and JavaScript.
+      I enjoy building scalable applications and continuously improving my skills.
+    </p>
+  </div>
+</section>
+
+<section id="projects" class="bg-light">
+  <div class="container">
+    <h2>Projects</h2>
+    <div class="projects">
+      <div class="project-card">
+  <h3>Calculator Layout</h3>
+  <p>
+    A static calculator user interface created using pure HTML.
+    Focuses on layout structure, semantic elements, and clean markup.
+  </p>
+  <p><strong>Tech:</strong> HTML</p>
+</div>
+
+      <div class="project-card">
+  <h3>Rock Paper Scissors Game</h3>
+  <p>
+    Rock Paper Scissors game developed using Java and JDBC with
+    player-vs-computer gameplay. Implements rule-based logic and
+    stores game results in a relational database using JDBC.
+  </p>
+  <p><strong>Tech:</strong> Java, JDBC, MySQL</p>
+</div>
+
+<div class="project-card">
+  <h3>Tic Tac Toe Game</h3>
+  <p>
+    A console-based Tic Tac Toe game built using Java and JDBC.
+    Implements two-player gameplay, win detection, and database
+    storage of game results using JDBC.
+  </p>
+  <p><strong>Tech:</strong> Java, JDBC, MySQL</p>
+</div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="skill">Java</div>
+      <div class="skill">HTML</div>
+      <div class="skill">CSS</div>
+      <div class="skill">SQL</div>
+      <div class="skill">JSP</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="bg-light">
+  <div class="container">
+    <h2>Contact Me</h2>
+    <form class="contact-form">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Email Address" required>
+      <textarea placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Pavani. All Rights Reserved.</p>
+</footer>
+
+<script>
+  function scrollToSection(id) {
+    document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+  }
+
+  document.querySelector(".contact-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+    alert("Thank you! Your message has been sent.");
+    this.reset();
+  });
+</script>
+
+</body>
+</html>
